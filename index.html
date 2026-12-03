@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT 登录导入</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">CHATGPT SESSION IMPORT · V0.2</span><span class="badge" id="mode">本地浏览器扩展</span>
+      <h1>把登录态带过来<span class="dot">.</span></h1>
+      <p class="intro">导入 A 电脑的网页 Session JSON，让本机浏览器直接进入已登录的 ChatGPT。</p>
+    </header>
+    <div class="workspace">
+      <section class="card">
+        <div class="section-title"><span class="number">01</span><div><h2>导入你的网页会话</h2><p>复制 /api/auth/session 的完整 JSON，或选择本地文件</p></div></div>
+        <label for="session-input">Session JSON</label>
+        <textarea id="session-input" spellcheck="false" autocomplete="off" placeholder="粘贴完整 JSON，需要包含 sessionToken 和 expires…"></textarea>
+        <div class="actions file-actions"><button id="choose-file" class="quiet small">选择 .txt / .json 文件</button><span id="file-state" class="hint"></span></div>
+        <input id="session-file" type="file" accept=".txt,.json,application/json,text/plain" hidden>
+        <p class="hint">导入会恢复本机的官网登录 Cookie，并自动打开 ChatGPT。原始 JSON 不会由插件保存。</p>
+        <div class="actions"><button id="import" class="primary">导入并登录 ChatGPT ↗</button><button id="clear-input" class="quiet">清空输入</button></div>
+        <div id="notice" role="status" aria-live="polite">请先粘贴完整网页 JSON，或选择本地文件。</div>
+      </section>
+      <section class="card results">
+        <div class="result-heading"><div><span class="eyebrow">BROWSER SIGN-IN</span><h2>本机登录状态</h2></div><button id="refresh" class="quiet small">检查登录</button></div>
+        <div class="observation"><span class="state-icon" id="login-icon">○</span><div><h3>官网原生会话</h3><p id="login-state">尚未检查</p><small id="account-state">由 ChatGPT 官网实际返回结果确认</small></div></div>
+        <div class="observation"><span class="state-icon" id="cookie-icon">○</span><div><h3>浏览器登录凭据</h3><p id="cookie-state">尚未检查</p><small id="expiry">导入成功后，刷新网页即可沿用登录态</small></div></div>
+        <div class="test-actions"><button id="open" disabled>打开 ChatGPT ↗</button><button id="logout" disabled>退出本机登录</button></div>
+        <p class="hint">已经打开的 ChatGPT 页面可刷新后使用。本机退出只清除这个浏览器的登录 Cookie。</p>
+        <aside>完整网页 JSON 需要包含 sessionToken。插件仅访问 chatgpt.com；不要把会话文件发给其他人。</aside>
+      </section>
+    </div>
+    <footer>在 B 电脑安装此扩展并导入 A 电脑的完整网页 JSON。无需重新输入账号密码；会话是否仍有效由官网决定。</footer>
+  </main>
+</body>
+</html>

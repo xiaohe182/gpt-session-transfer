@@ -1,0 +1,47 @@
+:root { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #172724; background: #f3f5f2; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 46px 28px 28px; }
+header { position: relative; margin-bottom: 32px; }
+.eyebrow { color: #63726d; font-size: 11px; letter-spacing: 1.7px; font-weight: 600; }
+.badge { float: right; border: 1px solid #cdd9d1; border-radius: 20px; padding: 6px 12px; color: #4a6558; font-size: 12px; }
+h1 { font-size: 34px; font-weight: 650; letter-spacing: -1px; margin: 14px 0 12px; }
+.dot { color: #438666; }
+.intro { color: #66736f; font-size: 14px; line-height: 1.8; margin: 0; }
+.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.card { border: 1px solid #dce3dd; background: #fff; padding: 26px; border-radius: 16px; box-shadow: 0 5px 20px #253c2b03; min-width: 0; }
+.section-title { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; }
+.number { background: #edf2ed; color: #5a7465; font-size: 12px; font-weight: 600; padding: 9px; border-radius: 9px; }
+h2 { font-size: 17px; margin: 0; font-weight: 650; }
+.section-title p { font-size: 12px; color: #79837d; margin: 6px 0 0; line-height: 1.5; }
+label { display: block; font-size: 12px; color: #53675d; font-weight: 600; margin-bottom: 9px; }
+textarea { width: 100%; min-height: 180px; border: 1px solid #d7e0d9; border-radius: 10px; background: #f9fbf8; color: #243d31; font: 12px/1.8 Consolas, "Microsoft YaHei", monospace; padding: 14px; resize: vertical; }
+textarea::placeholder { color: #929d95; }
+textarea:focus { outline: 2px solid #9bc0a9; border-color: transparent; }
+.hint { font-size: 11px; color: #7c877e; line-height: 1.8; margin: 10px 0 16px; }
+.actions, .test-actions { display: flex; align-items: center; gap: 10px; }
+.file-actions { margin-top: 6px; gap: 4px; flex-wrap: wrap; }
+.file-actions .hint { margin: 0; }
+button { border: 1px solid #cedad1; border-radius: 8px; background: #fff; color: #385b49; font: 600 12px "Segoe UI", "Microsoft YaHei", sans-serif; padding: 11px 15px; cursor: pointer; transition: background .15s; }
+button:hover:not(:disabled) { background: #edf5ef; }
+button:focus-visible { outline: 2px solid #78ab8e; outline-offset: 3px; }
+button.primary { background: #286448; border-color: #286448; color: white; }
+button.primary:hover:not(:disabled) { background: #1e513a; }
+button.quiet { border-color: transparent; color: #7b887f; }
+button.small { font-size: 11px; padding: 8px; }
+button:disabled { opacity: .45; cursor: default; }
+#notice { padding: 12px 0 0; color: #64766a; font-size: 12px; line-height: 1.8; min-height: 42px; overflow-wrap: anywhere; }
+#notice.error { color: #aa433c; }
+.test-actions button { flex: 1; }
+.result-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+.result-heading h2 { margin-top: 8px; }
+.observation { display: flex; gap: 12px; padding: 0 0 22px; margin-bottom: 20px; border-bottom: 1px solid #edf0eb; }
+.state-icon { font-size: 18px; color: #98a59b; width: 20px; flex-shrink: 0; }
+.state-icon.ok { color: #34835b; }
+.state-icon.warn { color: #b78a37; }
+h3 { font-size: 12px; font-weight: 650; margin: 3px 0 8px; }
+.observation p { font-size: 12px; color: #566d5e; line-height: 1.7; margin: 0 0 5px; }
+small { font-size: 10px; color: #8b968e; line-height: 1.8; }
+aside { background: #f5f6ee; border: 1px solid #e8ebdb; padding: 13px; color: #858766; border-radius: 8px; font-size: 11px; line-height: 1.9; }
+footer { color: #8a968d; font-size: 11px; padding: 22px 0 0; line-height: 1.8; }
+@media (max-width: 760px) { main { padding: 28px 16px; } h1 { font-size: 26px; } .workspace { grid-template-columns: 1fr; } .card { padding: 22px; } .badge { float: none; display: inline-block; margin-left: 14px; } }

@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT 登录导入",
+  "version": "0.2.0",
+  "description": "从自己的网页 Session JSON 恢复本机 ChatGPT 登录，使用官网原生会话验证结果。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "cookies"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "打开 ChatGPT 登录导入" }
+}
